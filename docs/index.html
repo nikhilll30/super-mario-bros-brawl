@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#121318" />
+    <title>SUPER MARIO BROS. BRAWL</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='35%25' cy='30%25' r='70%25'%3E%3Cstop offset='0%25' stop-color='%23ffe082'/%3E%3Cstop offset='55%25' stop-color='%23f59e0b'/%3E%3Cstop offset='100%25' stop-color='%23b91c1c'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='28' fill='url(%23g)' stroke='%23121318' stroke-width='4'/%3E%3Crect x='20' y='4' width='8' height='56' fill='%23121318'/%3E%3Crect x='4' y='38' width='56' height='6' fill='%23121318'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Rajdhani:wght@600;700&family=Teko:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-CkzW5Q4B.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BQvWqUKa.css">
+  </head>
+  <body>
+    <main id="app" data-screen="title">
+      <!-- ================================================================
+           1. TITLE SCREEN
+           ================================================================ -->
+      <section id="title-screen" class="screen screen--title is-active" aria-label="Title Screen">
+        <div class="title-bg" aria-hidden="true">
+          <img
+            src="./assets/title-bg.jpg"
+            alt=""
+            class="title-bg__img"
+            decoding="async"
+            fetchpriority="high"
+          />
+          <div class="title-bg__vignette"></div>
+          <div class="title-bg__slash"></div>
+          <div class="ember-field">
+            <span class="ember"></span>
+            <span class="ember"></span>
+            <span class="ember"></span>
+            <span class="ember"></span>
+            <span class="ember"></span>
+            <span class="ember"></span>
+            <span class="ember"></span>
+            <span class="ember"></span>
+            <span class="ember"></span>
+            <span class="ember"></span>
+            <span class="ember"></span>
+            <span class="ember"></span>
+            <span class="ember"></span>
+            <span class="ember"></span>
+          </div>
+        </div>
+
+        <header class="title-topbar">
+          <div class="brand-chip">
+            <span class="brand-chip__dot" aria-hidden="true"></span>
+            <span>MUSHROOM KINGDOM ARENA</span>
+          </div>
+          <div class="title-topbar__actions">
+            <button
+              type="button"
+              id="btn-title-controls"
+              class="metal-btn metal-btn--ghost"
+              aria-label="Open Controls Guide"
+            >
+              <span class="btn-icon" aria-hidden="true">⌨</span>
+              <span>CONTROLS</span>
+            </button>
+            <button
+              type="button"
+              id="btn-title-audio"
+              class="metal-btn metal-btn--ghost"
+              aria-label="Toggle Sound"
+              aria-pressed="false"
+            >
+              <span class="btn-icon" aria-hidden="true" data-audio-icon>🔊</span>
+              <span data-audio-label>SFX ON</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="title-hero">
+          <div class="title-lockup">
+            <div class="smash-crest" aria-hidden="true">
+              <span class="smash-crest__ring"></span>
+              <span class="smash-crest__bar smash-crest__bar--v"></span>
+              <span class="smash-crest__bar smash-crest__bar--h"></span>
+            </div>
+            <p class="title-eyebrow">CHAMPIONSHIP PLATFORM FIGHTER</p>
+            <h1 class="title-main">
+              <span class="title-main__super">SUPER MARIO BROS.</span>
+              <span class="title-main__brawl">BRAWL</span>
+            </h1>
+            <p class="title-tagline">
+              6 Iconic Fighters &bull; 3 Hand-Crafted Arenas &bull; Final Smashes &bull; Laptop &amp; iPhone Ready
+            </p>
+          </div>
+
+          <nav class="mode-grid" aria-label="Game Modes">
+            <button type="button" class="mode-card mode-card--crimson" data-mode="1p">
+              <span class="mode-card__accent" aria-hidden="true"></span>
+              <span class="mode-card__kicker">SINGLE PLAYER</span>
+              <span class="mode-card__title">1P BRAWL</span>
+              <span class="mode-card__desc">Face a fierce CPU rival on your chosen arena</span>
+            </button>
+
+            <button type="button" class="mode-card mode-card--gold" data-mode="2p">
+              <span class="mode-card__accent" aria-hidden="true"></span>
+              <span class="mode-card__kicker">LOCAL MULTIPLAYER</span>
+              <span class="mode-card__title">2P VERSUS</span>
+              <span class="mode-card__desc">Shared keyboard or dual gamepad showdown</span>
+            </button>
+
+            <button type="button" class="mode-card mode-card--amber" data-mode="4p">
+              <span class="mode-card__accent" aria-hidden="true"></span>
+              <span class="mode-card__kicker">FREE-FOR-ALL</span>
+              <span class="mode-card__title">4P CHAOS</span>
+              <span class="mode-card__desc">All-out 4-fighter mayhem with Smash Balls</span>
+            </button>
+
+            <button type="button" class="mode-card mode-card--steel" data-mode="training">
+              <span class="mode-card__accent" aria-hidden="true"></span>
+              <span class="mode-card__kicker">PRACTICE LAB</span>
+              <span class="mode-card__title">TRAINING</span>
+              <span class="mode-card__desc">Test combos, hitboxes &amp; instant Final Smashes</span>
+            </button>
+          </nav>
+
+          <footer class="title-footer">
+            <span class="title-prompt">PRESS <kbd>ENTER</kbd> OR TAP A MODE TO ENTER THE ARENA</span>
+          </footer>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           2. CHARACTER SELECT SCREEN (CSS)
+           ================================================================ -->
+      <section id="css-screen" class="screen screen--css" aria-label="Character Select" hidden>
+        <header class="screen-header">
+          <div class="screen-header__left">
+            <button type="button" id="btn-css-back" class="metal-btn metal-btn--ghost">
+              <span aria-hidden="true">←</span>
+              <span>TITLE</span>
+            </button>
+            <div class="screen-heading">
+              <span class="screen-heading__sub" id="css-mode-badge">1P BRAWL</span>
+              <h2 class="screen-heading__title">CHOOSE YOUR FIGHTER</h2>
+            </div>
+          </div>
+
+          <div class="ruleset-bar" role="group" aria-label="Match Ruleset">
+            <button type="button" id="btn-rule-mode" class="rule-pill">
+              <span class="rule-pill__label">RULE</span>
+              <span class="rule-pill__value" id="rule-mode-val">STOCK</span>
+            </button>
+
+            <div class="rule-stepper" aria-label="Stock or Time limit">
+              <button
+                type="button"
+                id="btn-rule-dec"
+                class="rule-stepper__btn"
+                aria-label="Decrease stock or time"
+              >
+                −
+              </button>
+              <span class="rule-stepper__val" id="rule-limit-val">3 STOCK</span>
+              <button
+                type="button"
+                id="btn-rule-inc"
+                class="rule-stepper__btn"
+                aria-label="Increase stock or time"
+              >
+                +
+              </button>
+            </div>
+
+            <button type="button" id="btn-rule-items" class="rule-pill is-on" aria-pressed="true">
+              <span class="rule-pill__label">ITEMS</span>
+              <span class="rule-pill__value" id="rule-items-val">ON</span>
+            </button>
+
+            <button type="button" id="btn-rule-touch" class="rule-pill">
+              <span class="rule-pill__label">TOUCH</span>
+              <span class="rule-pill__value" id="rule-touch-val">AUTO</span>
+            </button>
+
+            <button
+              type="button"
+              id="btn-css-controls"
+              class="metal-btn metal-btn--icon"
+              aria-label="Controls Guide"
+              title="Controls Guide"
+            >
+              <span aria-hidden="true">⌨</span>
+            </button>
+            <button
+              type="button"
+              id="btn-css-audio"
+              class="metal-btn metal-btn--icon"
+              aria-label="Toggle Sound"
+              title="Toggle Sound"
+            >
+              <span aria-hidden="true" data-audio-icon>🔊</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="css-workspace">
+          <div class="css-roster-wrap">
+            <div class="css-section-label">
+              <span>SELECT FIGHTER FOR</span>
+              <strong id="css-active-slot-pill" class="active-slot-pill">SLOT 1 · P1</strong>
+            </div>
+            <div id="roster-grid" class="roster-grid" role="listbox" aria-label="Fighter Roster"></div>
+          </div>
+
+          <aside id="fighter-detail-panel" class="fighter-detail" aria-live="polite">
+            <!-- Populated dynamically by screens.ts -->
+          </aside>
+        </div>
+
+        <footer class="css-bottom-dock">
+          <div id="slot-bar" class="slot-bar" aria-label="Player Slots"></div>
+          <button type="button" id="btn-to-stage" class="cta-brawl cta-brawl--stage">
+            <span class="cta-brawl__sub">NEXT STEP</span>
+            <span class="cta-brawl__main">STAGE SELECT →</span>
+          </button>
+        </footer>
+      </section>
+
+      <!-- ================================================================
+           3. STAGE SELECT SCREEN
+           ================================================================ -->
+      <section id="stage-screen" class="screen screen--stage" aria-label="Stage Select" hidden>
+        <header class="screen-header">
+          <div class="screen-header__left">
+            <button type="button" id="btn-stage-back" class="metal-btn metal-btn--ghost">
+              <span aria-hidden="true">←</span>
+              <span>FIGHTERS</span>
+            </button>
+            <div class="screen-heading">
+              <span class="screen-heading__sub" id="stage-ruleset-summary">3 STOCK · ITEMS ON</span>
+              <h2 class="screen-heading__title">SELECT STAGE</h2>
+            </div>
+          </div>
+          <div class="screen-header__right">
+            <button
+              type="button"
+              id="btn-stage-audio"
+              class="metal-btn metal-btn--icon"
+              aria-label="Toggle Sound"
+            >
+              <span aria-hidden="true" data-audio-icon>🔊</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="stage-workspace">
+          <div id="stage-grid" class="stage-grid" role="radiogroup" aria-label="Battle Stages"></div>
+        </div>
+
+        <footer class="stage-footer">
+          <div class="stage-selected-info" id="stage-selected-info">
+            <!-- Populated dynamically -->
+          </div>
+          <button type="button" id="btn-launch-brawl" class="cta-brawl cta-brawl--fight">
+            <span class="cta-brawl__sub">READY TO RUMBLE</span>
+            <span class="cta-brawl__main">FIGHT! BRAWL!</span>
+          </button>
+        </footer>
+      </section>
+
+      <!-- ================================================================
+           4. VS SPLASH SCREEN
+           ================================================================ -->
+      <section id="vs-screen" class="screen screen--vs" aria-label="Matchup Intro" hidden>
+        <div id="vs-panels" class="vs-panels"></div>
+        <div class="vs-emblem" aria-hidden="true">
+          <span class="vs-emblem__glow"></span>
+          <span class="vs-emblem__text">VS</span>
+        </div>
+        <div class="vs-stage-banner">
+          <span class="vs-stage-banner__sub" id="vs-stage-sub">BATTLEFIELD IN THE CLOUDS</span>
+          <h2 class="vs-stage-banner__title" id="vs-stage-title">PEACH'S CITADEL</h2>
+          <span class="vs-stage-banner__hint">TAP OR PRESS ENTER TO SKIP</span>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           5. IN-GAME BATTLE SCREEN
+           ================================================================ -->
+      <section id="battle-screen" class="screen screen--battle" aria-label="Battle Arena" hidden>
+        <canvas id="game-canvas" aria-label="Super Mario Bros. Brawl Arena"></canvas>
+
+        <!-- Training quick-controls bar (visible only in training mode) -->
+        <div id="training-toolbar" class="training-toolbar" hidden>
+          <span class="training-toolbar__tag">TRAINING LAB</span>
+          <button type="button" id="btn-train-smash" class="hud-mini-btn hud-mini-btn--gold">
+            ★ SMASH BALL
+          </button>
+          <button type="button" id="btn-train-reset" class="hud-mini-btn">
+            ↺ RESET %
+          </button>
+          <button type="button" id="btn-train-hitbox" class="hud-mini-btn" aria-pressed="false">
+            ⬚ HITBOXES
+          </button>
+        </div>
+
+        <!-- Top-Right Compact Glassmorphic HUD Bar -->
+        <div class="battle-topbar" role="toolbar" aria-label="Match Controls">
+          <div id="hud-timer" class="hud-timer" aria-label="Match Timer">3:00</div>
+          <button
+            type="button"
+            id="btn-hud-mute"
+            class="hud-icon-btn"
+            aria-label="Toggle Sound"
+            aria-pressed="false"
+            title="Toggle Sound"
+          >
+            <span aria-hidden="true" data-audio-icon>🔊</span>
+          </button>
+          <button
+            type="button"
+            id="btn-hud-touch"
+            class="hud-icon-btn"
+            aria-label="Toggle Virtual Touch Pad"
+            aria-pressed="false"
+            title="Toggle Virtual Touch Pad"
+          >
+            <span aria-hidden="true">🎮</span>
+          </button>
+          <button
+            type="button"
+            id="btn-hud-pause"
+            class="hud-icon-btn hud-icon-btn--pause"
+            aria-label="Pause Match"
+            title="Pause Match (Esc)"
+          >
+            <span aria-hidden="true">❚❚</span>
+          </button>
+        </div>
+
+        <!-- Brawl Slanted Metallic Damage Plates -->
+        <div id="hud-plates" class="hud-plates" aria-label="Fighter Damage Displays"></div>
+
+        <!-- iPhone / Mobile Multi-Touch Virtual Controls Mount -->
+        <div id="touch-controls-mount" class="touch-controls-mount"></div>
+      </section>
+
+      <!-- ================================================================
+           6. VICTORY RESULTS SCREEN
+           ================================================================ -->
+      <section id="results-screen" class="screen screen--results" aria-label="Match Results" hidden>
+        <div class="results-backdrop" aria-hidden="true">
+          <div class="results-rays"></div>
+          <div class="results-vignette"></div>
+        </div>
+
+        <div class="results-layout">
+          <div class="results-spotlight">
+            <div class="results-banner">
+              <span class="results-banner__kicker" id="results-kicker">CHAMPION OF THE ARENA</span>
+              <h2 class="results-banner__title" id="results-headline">VICTORY!</h2>
+            </div>
+
+            <div class="winner-showcase" id="winner-showcase">
+              <div class="winner-portrait-frame">
+                <img id="results-winner-img" src="" alt="" class="winner-portrait-img" />
+              </div>
+              <div class="winner-meta">
+                <span id="results-winner-tag" class="winner-tag">P1</span>
+                <span id="results-winner-name" class="winner-name">MARIO</span>
+                <span id="results-winner-title" class="winner-subtitle">Mushroom Kingdom Champion</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="results-stats-panel">
+            <div class="results-table-wrap" role="region" aria-label="Match Statistics" tabindex="0">
+              <table class="results-table">
+                <thead>
+                  <tr>
+                    <th scope="col">RANK</th>
+                    <th scope="col">FIGHTER</th>
+                    <th scope="col">KOs</th>
+                    <th scope="col">FALLS</th>
+                    <th scope="col">DAMAGE</th>
+                    <th scope="col">MAX LAUNCH</th>
+                    <th scope="col">FINAL SMASH</th>
+                  </tr>
+                </thead>
+                <tbody id="results-tbody"></tbody>
+              </table>
+            </div>
+
+            <div class="results-actions">
+              <button type="button" id="btn-results-rematch" class="cta-brawl cta-brawl--fight">
+                <span class="cta-brawl__sub">SAME RULES</span>
+                <span class="cta-brawl__main">REMATCH</span>
+              </button>
+              <button type="button" id="btn-results-css" class="metal-btn metal-btn--gold">
+                CHARACTER SELECT
+              </button>
+              <button type="button" id="btn-results-title" class="metal-btn metal-btn--ghost">
+                TITLE SCREEN
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ====================================================================
+         NATIVE MODAL DIALOG: PAUSE / SETTINGS / TRAINING
+         (No role="dialog" or aria-modal per Modern Web Guidance)
+         ==================================================================== -->
+    <dialog id="pause-dialog" class="brawl-dialog" aria-labelledby="pause-title">
+      <div class="brawl-dialog__shell">
+        <header class="brawl-dialog__header">
+          <div>
+            <span class="brawl-dialog__kicker">ARENA SUSPENDED</span>
+            <h1 id="pause-title" class="brawl-dialog__title">MATCH PAUSED</h1>
+          </div>
+          <form method="dialog">
+            <button type="submit" value="resume" class="dialog-close-btn" aria-label="Resume match">
+              ✕
+            </button>
+          </form>
+        </header>
+
+        <div class="brawl-dialog__body">
+          <div class="pause-primary-actions">
+            <button
+              type="button"
+              id="btn-pause-resume"
+              class="cta-brawl cta-brawl--fight cta-brawl--compact"
+              autofocus
+            >
+              <span class="cta-brawl__main">RESUME BRAWL</span>
+            </button>
+            <div class="pause-action-grid">
+              <button type="button" id="btn-pause-rematch" class="metal-btn metal-btn--gold">
+                ↻ REMATCH
+              </button>
+              <button type="button" id="btn-pause-css" class="metal-btn metal-btn--steel">
+                FIGHTERS
+              </button>
+              <button type="button" id="btn-pause-stage" class="metal-btn metal-btn--steel">
+                STAGES
+              </button>
+              <button type="button" id="btn-pause-title" class="metal-btn metal-btn--danger">
+                QUIT TO TITLE
+              </button>
+            </div>
+          </div>
+
+          <section class="dialog-section" aria-label="Settings">
+            <h2 class="dialog-section__title">SETTINGS &amp; DISPLAY</h2>
+            <div class="toggle-grid">
+              <button type="button" id="btn-pause-mute" class="toggle-tile" aria-pressed="false">
+                <span class="toggle-tile__label">AUDIO</span>
+                <span class="toggle-tile__state" id="pause-mute-state">ON</span>
+              </button>
+              <button type="button" id="btn-pause-touch" class="toggle-tile" aria-pressed="false">
+                <span class="toggle-tile__label">TOUCH PAD</span>
+                <span class="toggle-tile__state" id="pause-touch-state">AUTO</span>
+              </button>
+              <button type="button" id="btn-pause-hitbox" class="toggle-tile" aria-pressed="false">
+                <span class="toggle-tile__label">HITBOXES</span>
+                <span class="toggle-tile__state" id="pause-hitbox-state">OFF</span>
+              </button>
+            </div>
+          </section>
+
+          <section id="pause-training-section" class="dialog-section" aria-label="Training Controls" hidden>
+            <h2 class="dialog-section__title">TRAINING LAB ACTIONS</h2>
+            <div class="training-modal-actions">
+              <button type="button" id="btn-pause-smashball" class="metal-btn metal-btn--gold">
+                ★ SPAWN SMASH BALL
+              </button>
+              <button type="button" id="btn-pause-resetdmg" class="metal-btn metal-btn--steel">
+                ↺ RESET ALL DAMAGE TO 0%
+              </button>
+            </div>
+          </section>
+
+          <section class="dialog-section" aria-label="Quick Controls Reference">
+            <div class="dialog-section__row">
+              <h2 class="dialog-section__title">QUICK CONTROLS</h2>
+              <button type="button" id="btn-pause-full-controls" class="link-btn">
+                FULL GUIDE →
+              </button>
+            </div>
+            <div class="quick-controls-strip">
+              <div class="qc-item"><kbd>WASD</kbd>/<kbd>↑↓←→</kbd> <span>Move &amp; Jump</span></div>
+              <div class="qc-item"><kbd>J</kbd>/<kbd>Z</kbd> <span>Attack / Smash</span></div>
+              <div class="qc-item"><kbd>K</kbd>/<kbd>X</kbd> <span>Special / Final Smash</span></div>
+              <div class="qc-item"><kbd>L</kbd>/<kbd>Shift</kbd> <span>Shield / Dodge</span></div>
+              <div class="qc-item"><kbd>U</kbd>/<kbd>V</kbd> <span>Grab / Throw</span></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- ====================================================================
+         NATIVE MODAL DIALOG: CONTROLS GUIDE (LAPTOP 1P/2P, IPHONE, GAMEPAD)
+         ==================================================================== -->
+    <dialog
+      id="controls-dialog"
+      class="brawl-dialog brawl-dialog--wide"
+      closedby="any"
+      aria-labelledby="controls-title"
+    >
+      <div class="brawl-dialog__shell">
+        <header class="brawl-dialog__header">
+          <div>
+            <span class="brawl-dialog__kicker">COMBAT MANUAL</span>
+            <h1 id="controls-title" class="brawl-dialog__title">HOW TO BRAWL</h1>
+          </div>
+          <form method="dialog">
+            <button type="submit" value="close" class="dialog-close-btn" aria-label="Close Controls Guide" autofocus>
+              ✕
+            </button>
+          </form>
+        </header>
+
+        <div class="brawl-dialog__body">
+          <div class="controls-tabs" role="tablist" aria-label="Control Schemes">
+            <button type="button" role="tab" class="ctrl-tab is-active" data-ctrl-tab="1p" aria-selected="true">
+              1P LAPTOP
+            </button>
+            <button type="button" role="tab" class="ctrl-tab" data-ctrl-tab="2p" aria-selected="false">
+              2P VERSUS
+            </button>
+            <button type="button" role="tab" class="ctrl-tab" data-ctrl-tab="touch" aria-selected="false">
+              iPHONE TOUCH
+            </button>
+            <button type="button" role="tab" class="ctrl-tab" data-ctrl-tab="gamepad" aria-selected="false">
+              GAMEPAD
+            </button>
+          </div>
+
+          <div class="controls-panels">
+            <!-- 1P Laptop -->
+            <div class="ctrl-panel is-active" data-ctrl-panel="1p" role="tabpanel">
+              <div class="keycap-grid">
+                <div class="keycap-row">
+                  <span class="keycap-action">Move &amp; Aim</span>
+                  <span class="keycap-keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> <em>or</em> <kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd></span>
+                </div>
+                <div class="keycap-row">
+                  <span class="keycap-action">Jump / Double Jump</span>
+                  <span class="keycap-keys"><kbd>Space</kbd> / <kbd>W</kbd> / <kbd>↑</kbd></span>
+                </div>
+                <div class="keycap-row">
+                  <span class="keycap-action">Attack / Tilts / Aerials</span>
+                  <span class="keycap-keys"><kbd>J</kbd> <em>or</em> <kbd>Z</kbd></span>
+                </div>
+                <div class="keycap-row">
+                  <span class="keycap-action">Charge Smash Attack</span>
+                  <span class="keycap-keys">Flick Direction + Hold <kbd>J</kbd> / <kbd>Z</kbd></span>
+                </div>
+                <div class="keycap-row">
+                  <span class="keycap-action">Special / Final Smash</span>
+                  <span class="keycap-keys"><kbd>K</kbd> <em>or</em> <kbd>X</kbd> (+ Direction)</span>
+                </div>
+                <div class="keycap-row">
+                  <span class="keycap-action">Shield / Roll / Air Dodge</span>
+                  <span class="keycap-keys"><kbd>L</kbd> / <kbd>C</kbd> / <kbd>Shift</kbd></span>
+                </div>
+                <div class="keycap-row">
+                  <span class="keycap-action">Grab &amp; 4-Way Throw</span>
+                  <span class="keycap-keys"><kbd>U</kbd> <em>or</em> <kbd>V</kbd></span>
+                </div>
+                <div class="keycap-row">
+                  <span class="keycap-action">Pause Arena</span>
+                  <span class="keycap-keys"><kbd>Esc</kbd> <em>or</em> <kbd>P</kbd></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2P Versus -->
+            <div class="ctrl-panel" data-ctrl-panel="2p" role="tabpanel" hidden>
+              <div class="versus-controls-split">
+                <div class="versus-col versus-col--p1">
+                  <h3>PLAYER 1</h3>
+                  <div class="keycap-row"><span>Move / Jump</span><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> + <kbd>Space</kbd></span></div>
+                  <div class="keycap-row"><span>Attack / Smash</span><span><kbd>F</kbd></span></div>
+                  <div class="keycap-row"><span>Special / Final</span><span><kbd>G</kbd></span></div>
+                  <div class="keycap-row"><span>Shield / Dodge</span><span><kbd>H</kbd></span></div>
+                  <div class="keycap-row"><span>Grab / Throw</span><span><kbd>R</kbd></span></div>
+                </div>
+                <div class="versus-col versus-col--p2">
+                  <h3>PLAYER 2</h3>
+                  <div class="keycap-row"><span>Move / Jump</span><span><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd></span></div>
+                  <div class="keycap-row"><span>Attack / Smash</span><span><kbd>J</kbd> / <kbd>,</kbd></span></div>
+                  <div class="keycap-row"><span>Special / Final</span><span><kbd>K</kbd> / <kbd>.</kbd></span></div>
+                  <div class="keycap-row"><span>Shield / Dodge</span><span><kbd>L</kbd> / <kbd>/</kbd></span></div>
+                  <div class="keycap-row"><span>Grab / Throw</span><span><kbd>I</kbd> / <kbd>M</kbd></span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- iPhone Touch -->
+            <div class="ctrl-panel" data-ctrl-panel="touch" role="tabpanel" hidden>
+              <div class="keycap-grid">
+                <div class="keycap-row">
+                  <span class="keycap-action">Left Virtual Thumbstick</span>
+                  <span class="keycap-keys">Walk, Run, Crouch, Aim Aerials &amp; Recovery</span>
+                </div>
+                <div class="keycap-row">
+                  <span class="keycap-action">Smash Flick</span>
+                  <span class="keycap-keys">Snap stick quickly to rim + tap <strong>A</strong></span>
+                </div>
+                <div class="keycap-row">
+                  <span class="keycap-action">A Button (Crimson)</span>
+                  <span class="keycap-keys">Jabs, Tilts, Aerials &amp; Charge Smashes</span>
+                </div>
+                <div class="keycap-row">
+                  <span class="keycap-action">B Button (Gold)</span>
+                  <span class="keycap-keys">4 Directional Specials (Up+B recovers!)</span>
+                </div>
+                <div class="keycap-row">
+                  <span class="keycap-action">JUMP / SHIELD / GRAB</span>
+                  <span class="keycap-keys">Multi-touch enabled — jump &amp; attack together!</span>
+                </div>
+                <div class="keycap-row">
+                  <span class="keycap-action">FINAL SMASH Orb Button</span>
+                  <span class="keycap-keys">Ignites in radiant gold after shattering Smash Ball</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Gamepad -->
+            <div class="ctrl-panel" data-ctrl-panel="gamepad" role="tabpanel" hidden>
+              <div class="keycap-grid">
+                <div class="keycap-row">
+                  <span class="keycap-action">Move &amp; Aim</span>
+                  <span class="keycap-keys">Left Analog Stick / D-Pad</span>
+                </div>
+                <div class="keycap-row">
+                  <span class="keycap-action">Jump</span>
+                  <span class="keycap-keys">A / X (Bottom / Top Face)</span>
+                </div>
+                <div class="keycap-row">
+                  <span class="keycap-action">Attack / Smash</span>
+                  <span class="keycap-keys">B / Y</span>
+                </div>
+                <div class="keycap-row">
+                  <span class="keycap-action">Special / Final Smash</span>
+                  <span class="keycap-keys">X / RB</span>
+                </div>
+                <div class="keycap-row">
+                  <span class="keycap-action">Shield / Dodge</span>
+                  <span class="keycap-keys">LT / RT Triggers</span>
+                </div>
+                <div class="keycap-row">
+                  <span class="keycap-action">Grab &amp; Pause</span>
+                  <span class="keycap-keys">LB (Grab) &bull; Start / Options (Pause)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="combat-tips">
+            <div class="combat-tip">
+              <strong>SMASH BALLS:</strong> Shatter the glowing Smash Orb floating across the stage, then press <strong>Neutral Special</strong> (or tap the golden <strong>FINAL SMASH</strong> button) to unleash your fighter's ultimate!
+            </div>
+            <div class="combat-tip">
+              <strong>RECOVERY &amp; METEORS:</strong> Knocked offstage? Use your Double Jump + <strong>Up Special</strong> to grab the ledge. Land Forward/Down Air offstage for a devastating Meteor Spike!
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+  </body>
+</html>

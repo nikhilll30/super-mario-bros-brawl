@@ -262,19 +262,33 @@ function bootstrap(): void {
     }
   });
 
-  // Keep renderer crisp across laptop resizes & iPhone orientation switches
+  // Sync --vvh to real visible viewport height (fixes iPhone Safari bottom bar & laptop short viewports)
+  const syncViewportHeight = (): void => {
+    const vv = window.visualViewport;
+    const h = Math.round(vv ? vv.height : window.innerHeight);
+    if (h > 0) {
+      document.documentElement.style.setProperty('--vvh', `${h}px`);
+    }
+  };
+  syncViewportHeight();
+
+  // Keep renderer crisp across laptop resizes & iPhone orientation / toolbar switches
   let resizeQueued = false;
   const scheduleResize = (): void => {
+    syncViewportHeight();
     if (resizeQueued) return;
     resizeQueued = true;
     window.requestAnimationFrame(() => {
       resizeQueued = false;
+      syncViewportHeight();
       renderer.resize();
       screens.syncTouchButtons();
     });
   };
   window.addEventListener('resize', scheduleResize);
   window.addEventListener('orientationchange', scheduleResize);
+  window.visualViewport?.addEventListener('resize', scheduleResize);
+  window.visualViewport?.addEventListener('scroll', scheduleResize);
 
   // Menu keyboard shortcuts (Enter/Space on Title & VS, Escape to back out of CSS/Stage)
   window.addEventListener('keydown', (e) => {

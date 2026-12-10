@@ -302,6 +302,7 @@ export class ScreensController {
       this.renderVsSplash();
     }
 
+    window.scrollTo(0, 0);
     this.callbacks.onScreenChange(screen);
   }
 

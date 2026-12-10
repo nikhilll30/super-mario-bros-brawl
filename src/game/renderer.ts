@@ -45,10 +45,12 @@ export class BrawlRenderer {
 
   public resize(): void {
     const parent = this.canvas.parentElement;
-    const width = parent ? parent.clientWidth : window.innerWidth;
-    const height = parent ? parent.clientHeight : window.innerHeight;
-    this.viewW = Math.max(320, width);
-    this.viewH = Math.max(240, height);
+    const rect = parent ? parent.getBoundingClientRect() : null;
+    const vv = window.visualViewport;
+    const width = rect && rect.width > 0 ? rect.width : (vv ? vv.width : window.innerWidth);
+    const height = rect && rect.height > 0 ? rect.height : (vv ? vv.height : window.innerHeight);
+    this.viewW = Math.max(320, Math.round(width));
+    this.viewH = Math.max(240, Math.round(height));
     this.dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     this.canvas.width = Math.round(this.viewW * this.dpr);
@@ -144,12 +146,15 @@ export class BrawlRenderer {
   // --------------------------------------------------------------------------
 
   private computeWorldTransform(world: GameWorld): WorldTransform {
-    const baseScale = Math.min(this.viewW / 1440, this.viewH / 840);
-    const zoom = Math.max(0.52, Math.min(1.85, world.camera.zoom || 1));
+    const baseScale = Math.min(this.viewW / 1520, this.viewH / 920);
+    const zoom = Math.max(0.52, Math.min(1.65, world.camera.zoom || 1));
+    // Bias center slightly upward when desktop bottom HUD plates are visible so stage floor never clips behind HUD
+    const isShortScreen = this.viewH < 520;
+    const cyRatio = isShortScreen ? 0.51 : 0.47;
     return {
       scale: baseScale * zoom,
       cx: this.viewW * 0.5,
-      cy: this.viewH * 0.5,
+      cy: this.viewH * cyRatio,
       camX: world.camera.x + world.camera.shakeX,
       camY: world.camera.y + world.camera.shakeY,
     };

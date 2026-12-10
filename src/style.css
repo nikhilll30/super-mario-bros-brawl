@@ -155,14 +155,14 @@ kbd {
 #app {
   position: relative;
   inline-size: 100%;
-  min-block-size: 100dvh;
+  min-block-size: var(--vvh, 100dvh);
   display: grid;
 }
 
 .screen {
   position: relative;
   inline-size: 100%;
-  min-block-size: 100dvh;
+  min-block-size: var(--vvh, 100dvh);
   display: flex;
   flex-direction: column;
 }
@@ -390,7 +390,8 @@ kbd {
 
 .screen--title {
   justify-content: space-between;
-  overflow: hidden;
+  overflow-x: clip;
+  overflow-y: auto;
 }
 
 .title-bg {
@@ -1507,6 +1508,11 @@ kbd {
    ============================================================================ */
 
 .screen--vs {
+  position: fixed;
+  inset: 0;
+  inline-size: 100%;
+  block-size: var(--vvh, 100dvh);
+  min-block-size: 0;
   background: var(--steel-950);
   overflow: hidden;
   cursor: pointer;
@@ -1686,10 +1692,11 @@ kbd {
    ============================================================================ */
 
 .screen--battle {
-  position: relative;
+  position: fixed;
+  inset: 0;
   inline-size: 100%;
-  block-size: 100dvh;
-  min-block-size: 100dvh;
+  block-size: var(--vvh, 100dvh);
+  min-block-size: 0;
   overflow: hidden;
   background: #090a0e;
   touch-action: none;
@@ -2133,8 +2140,8 @@ kbd {
 
 .tc-stick-zone {
   position: relative;
-  inline-size: clamp(128px, 18vmax, 162px);
-  block-size: clamp(128px, 18vmax, 162px);
+  inline-size: clamp(112px, 30vmin, 150px);
+  block-size: clamp(112px, 30vmin, 150px);
   display: grid;
   place-items: center;
   touch-action: none;
@@ -2195,8 +2202,8 @@ kbd {
 /* Right Fighting-Game Diamond Cluster */
 .tc-right {
   position: relative;
-  inline-size: clamp(192px, 27vmax, 246px);
-  block-size: clamp(182px, 25vmax, 230px);
+  inline-size: clamp(178px, 46vmin, 232px);
+  block-size: clamp(166px, 44vmin, 214px);
   pointer-events: none;
   touch-action: none;
 }
@@ -2225,7 +2232,7 @@ kbd {
 
 .tc-btn__glyph {
   font-family: var(--font-display);
-  font-size: clamp(1.65rem, 2.6vmax, 2.2rem);
+  font-size: clamp(1.45rem, 4.2vmin, 2.05rem);
   font-weight: 700;
   line-height: 0.85;
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.65);
@@ -2233,7 +2240,7 @@ kbd {
 
 .tc-btn__sub {
   font-family: var(--font-ui);
-  font-size: 0.58rem;
+  font-size: 0.56rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   opacity: 0.92;
@@ -2242,19 +2249,19 @@ kbd {
 /* Big Fiery Crimson A (Attack) */
 .tc-btn--attack {
   right: 4px;
-  bottom: 14px;
-  inline-size: clamp(68px, 9.6vmax, 84px);
-  block-size: clamp(68px, 9.6vmax, 84px);
+  bottom: 10px;
+  inline-size: clamp(62px, 16.5vmin, 78px);
+  block-size: clamp(62px, 16.5vmin, 78px);
   background: radial-gradient(circle at 32% 28%, rgba(255, 107, 118, 0.92), rgba(204, 29, 43, 0.86) 65%, rgba(122, 14, 22, 0.92));
   border-color: rgba(255, 196, 200, 0.72);
 }
 
 /* Molten Gold B (Special) */
 .tc-btn--special {
-  right: 84px;
+  right: 78px;
   bottom: 4px;
-  inline-size: clamp(60px, 8.2vmax, 72px);
-  block-size: clamp(60px, 8.2vmax, 72px);
+  inline-size: clamp(56px, 14.5vmin, 68px);
+  block-size: clamp(56px, 14.5vmin, 68px);
   background: radial-gradient(circle at 32% 28%, rgba(254, 226, 126, 0.92), rgba(217, 119, 6, 0.88) 68%, rgba(133, 66, 4, 0.92));
   border-color: rgba(254, 240, 178, 0.75);
   color: #1c1002;
@@ -2266,45 +2273,45 @@ kbd {
 
 /* Sky-Blue JUMP */
 .tc-btn--jump {
-  right: 26px;
-  bottom: 102px;
-  inline-size: clamp(58px, 8vmax, 70px);
-  block-size: clamp(58px, 8vmax, 70px);
+  right: 22px;
+  bottom: 92px;
+  inline-size: clamp(54px, 14vmin, 66px);
+  block-size: clamp(54px, 14vmin, 66px);
   background: radial-gradient(circle at 32% 28%, rgba(125, 211, 252, 0.9), rgba(2, 132, 199, 0.86) 68%, rgba(7, 89, 133, 0.92));
   border-color: rgba(186, 230, 253, 0.72);
 }
 
 /* Brushed Silver SHIELD */
 .tc-btn--shield {
-  right: 102px;
-  bottom: 84px;
-  inline-size: clamp(54px, 7.4vmax, 64px);
-  block-size: clamp(54px, 7.4vmax, 64px);
+  right: 92px;
+  bottom: 76px;
+  inline-size: clamp(50px, 13vmin, 60px);
+  block-size: clamp(50px, 13vmin, 60px);
   background: radial-gradient(circle at 32% 28%, rgba(226, 232, 240, 0.86), rgba(100, 116, 139, 0.84) 68%, rgba(51, 65, 85, 0.92));
   border-color: rgba(241, 245, 249, 0.68);
 }
 
 /* Compact GRAB */
 .tc-btn--grab {
-  right: 158px;
-  bottom: 24px;
-  inline-size: clamp(46px, 6.2vmax, 54px);
-  block-size: clamp(46px, 6.2vmax, 54px);
+  right: 146px;
+  bottom: 20px;
+  inline-size: clamp(44px, 11vmin, 52px);
+  block-size: clamp(44px, 11vmin, 52px);
   background: radial-gradient(circle at 32% 28%, rgba(168, 85, 247, 0.82), rgba(107, 33, 168, 0.82) 72%, rgba(59, 7, 100, 0.9));
   border-color: rgba(233, 213, 255, 0.62);
 }
 
 .tc-btn--grab .tc-btn__glyph {
-  font-size: 1.05rem;
+  font-size: 1rem;
 }
 
 /* Dedicated FINAL SMASH Button */
 .tc-btn--final-smash {
-  right: 98px;
-  bottom: 154px;
+  right: 90px;
+  bottom: 142px;
   inline-size: auto;
-  block-size: 46px;
-  min-inline-size: 106px;
+  block-size: 42px;
+  min-inline-size: 102px;
   padding-inline: 0.85rem;
   border-radius: 999px;
   flex-direction: row;
@@ -2345,7 +2352,8 @@ kbd {
    ============================================================================ */
 
 .screen--results {
-  overflow: hidden;
+  overflow-x: clip;
+  overflow-y: auto;
   justify-content: center;
 }
 
@@ -2921,6 +2929,175 @@ dialog::backdrop {
   .combat-tips,
   .training-modal-actions {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================================
+   HEIGHT-RESPONSIVE FULL-SCREEN FIT (13"/14" LAPTOPS & IPHONE LANDSCAPE)
+   ============================================================================ */
+
+@media (max-height: 820px) {
+  .title-topbar {
+    padding-block: max(0.5rem, var(--safe-top)) 0.25rem;
+  }
+  .title-hero {
+    gap: clamp(0.6rem, 1.8dvh, 1.25rem);
+    padding-block: 0.35rem max(0.75rem, var(--safe-bottom));
+  }
+  .title-main__super {
+    font-size: clamp(1.7rem, min(4.4vw, 5.2dvh), 3.2rem);
+  }
+  .title-main__brawl {
+    font-size: clamp(3.6rem, min(10.5vw, 13.5dvh), 7.2rem);
+  }
+  .mode-card {
+    padding: 0.72rem 0.95rem;
+  }
+  .mode-card__title {
+    font-size: clamp(1.55rem, 2.3vw, 2.05rem);
+  }
+
+  /* Character Select fits cleanly in a single laptop screen */
+  .css-workspace {
+    padding-block: 0.5rem 0.45rem;
+    gap: 0.65rem;
+  }
+  .fighter-card {
+    aspect-ratio: 16 / 10.5;
+  }
+  .fighter-detail {
+    padding: 0.68rem 0.8rem;
+    gap: 0.5rem;
+  }
+  .fighter-detail__hero {
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 0.65rem;
+  }
+  .fighter-detail__thumb {
+    inline-size: 72px;
+    block-size: 72px;
+  }
+  .css-bottom-dock {
+    padding-block: 0.5rem max(0.55rem, var(--safe-bottom));
+  }
+  .slot-card {
+    padding: 0.36rem 0.5rem;
+    gap: 0.25rem;
+  }
+
+  /* Stage Select cards stay compact so CTA is always visible */
+  .stage-workspace {
+    padding-block: 0.55rem;
+  }
+  .stage-card {
+    max-block-size: 46dvh;
+  }
+}
+
+@media (max-height: 680px) {
+  .title-main__super {
+    font-size: clamp(1.45rem, 4.4dvh, 2.4rem);
+  }
+  .title-main__brawl {
+    font-size: clamp(3rem, 11.5dvh, 5.4rem);
+  }
+  .title-tagline {
+    font-size: 0.82rem;
+    margin-top: 0;
+  }
+  .mode-card {
+    padding: 0.55rem 0.8rem;
+  }
+  .mode-card__desc {
+    display: none;
+  }
+
+  .fighter-card {
+    aspect-ratio: 16 / 9.2;
+  }
+  .fighter-detail__bio {
+    display: none;
+  }
+  .specials-list {
+    gap: 0.28rem;
+  }
+  .special-row {
+    padding: 0.24rem 0.45rem;
+  }
+
+  .damage-plate {
+    grid-template-columns: 44px minmax(74px, 1fr);
+    min-inline-size: 140px;
+    padding: 0.24rem 0.6rem 0.24rem 0.3rem;
+  }
+  .damage-plate__portrait-wrap {
+    inline-size: 44px;
+    block-size: 44px;
+  }
+  .damage-plate__pct {
+    font-size: 2rem;
+  }
+  .hud-plates {
+    bottom: max(0.45rem, var(--safe-bottom));
+  }
+}
+
+@media (max-height: 480px) {
+  /* iPhone Landscape ultra-compact fit */
+  .title-topbar {
+    padding-block: 0.35rem 0.1rem;
+  }
+  .title-hero {
+    gap: 0.45rem;
+    padding-block: 0.2rem max(0.45rem, var(--safe-bottom));
+  }
+  .smash-crest {
+    display: none;
+  }
+  .title-eyebrow,
+  .title-tagline {
+    display: none;
+  }
+  .title-main__super {
+    font-size: 1.4rem;
+  }
+  .title-main__brawl {
+    font-size: 3.1rem;
+  }
+  .mode-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+  .mode-card {
+    padding: 0.45rem 0.6rem;
+  }
+  .mode-card__title {
+    font-size: 1.35rem;
+  }
+  .title-prompt {
+    font-size: 0.72rem;
+  }
+  .touch-controls {
+    padding:
+      0
+      max(0.55rem, var(--safe-right))
+      max(0.45rem, var(--safe-bottom))
+      max(0.55rem, var(--safe-left));
+  }
+  .tc-left {
+    padding: 0.2rem;
+  }
+  .tc-stick-zone {
+    inline-size: 112px;
+    block-size: 112px;
+  }
+  .tc-right {
+    inline-size: 192px;
+    block-size: 168px;
+  }
+  .tc-btn--final-smash {
+    bottom: 130px;
+    block-size: 36px;
   }
 }
 
